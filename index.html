@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MZ HACKING SYSTEM</title>
+    <style>
+        body { background-color: black; color: #0f0; font-family: 'Courier New', Courier, monospace; overflow: hidden; margin: 0; padding: 15px; }
+        #header { color: #f00; font-size: 28px; text-align: center; font-weight: bold; text-shadow: 0 0 10px #f00; margin-bottom: 20px; border-bottom: 2px solid #f00; padding-bottom: 10px; }
+        .upload-text { color: #fff; font-size: 14px; margin-bottom: 5px; }
+        .progress-container { width: 100%; background: #222; border: 1px solid #555; height: 15px; margin-bottom: 15px; }
+        .progress-bar { height: 100%; background: #0f0; width: 0%; }
+        #terminal { font-size: 13px; height: 300px; overflow-y: hidden; }
+        .warning { color: yellow; font-weight: bold; animation: blink 0.5s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body onclick="startHacking()">
+
+<div id="setup">
+    <h2 style="color: white; text-align: center; margin-top: 50%;">CLAIM 100GB FREE DATA</h2>
+    <p style="color: #ccc; text-align: center;">Click the screen to verify your device</p>
+</div>
+
+<div id="hacking-screen" style="display: none;">
+    <div id="header">MZ HACKING SYSTEM v4.0</div>
+    <div class="warning">[!] ALERT: UNAUTHORIZED ACCESS DETECTED</div>
+    <div id="terminal"></div>
+    <div id="upload-status" style="margin-top: 20px;">
+        <div class="upload-text">UPLOADING PRIVATE PHOTOS... <span id="photo-pc">0%</span></div>
+        <div class="progress-container"><div id="photo-bar" class="progress-bar"></div></div>
+        
+        <div class="upload-text">UPLOADING CONTACTS & CALL LOGS... <span id="contact-pc">0%</span></div>
+        <div class="progress-container"><div id="contact-bar" class="progress-bar"></div></div>
+        
+        <div class="upload-text">SENDING VIDEOS TO SERVER [MZ_CLOUD]... <span id="video-pc">0%</span></div>
+        <div class="progress-container"><div id="video-bar" class="progress-bar"></div></div>
+    </div>
+</div>
+
+<script>
+function startHacking() {
+    document.documentElement.requestFullscreen();
+    document.getElementById('setup').style.display = 'none';
+    document.getElementById('hacking-screen').style.display = 'block';
+
+    let logs = [
+        "Connecting to MZ_CLOUD...",
+        "Exploiting Android Kernel...",
+        "Bypassing Google Play Protect...",
+        "Device: Samsung Galaxy detected",
+        "Targeting DCIM Folder...",
+        "Targeting WhatsApp Databases...",
+        "Found 1,432 Photos",
+        "Found 89 Videos",
+        "Remote Access Established!"
+    ];
+
+    let term = document.getElementById('terminal');
+    let i = 0;
+    
+    // ٹرمینل لاگز
+    let logInterval = setInterval(() => {
+        if(i < logs.length) {
+            term.innerHTML += "> " + logs[i] + "<br>";
+            i++;
+        } else { clearInterval(logInterval); }
+    }, 600);
+
+    // اپ لوڈنگ پروگریس
+    animateProgress('photo-bar', 'photo-pc', 2000);
+    animateProgress('contact-bar', 'contact-pc', 4000);
+    animateProgress('video-bar', 'video-pc', 6000);
+}
+
+function animateProgress(barId, textId, delay) {
+    let width = 0;
+    setTimeout(() => {
+        let interval = setInterval(() => {
+            if (width >= 100) {
+                clearInterval(interval);
+            } else {
+                width++;
+                document.getElementById(barId).style.width = width + '%';
+                document.getElementById(textId).innerText = width + '%';
+            }
+        }, 50);
+    }, delay);
+}
+</script>
+</body>
+</html>
